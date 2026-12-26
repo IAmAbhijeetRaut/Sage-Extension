@@ -134,15 +134,11 @@ img {
   width: 34px;
   height: 34px;
   object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 0 14px var(--steel-glow);
   display: block;
-  border: 1px solid rgba(172, 194, 226, 0.3);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
 }
 .brand:hover img {
   transform: scale(1.08);
-  box-shadow: 0 0 20px rgba(172, 194, 226, 0.7);
 }
 .brand span {
   font-family: var(--font-display);
@@ -216,7 +212,7 @@ img {
   background: linear-gradient(135deg, #c3d2ea 0%, #7f9bc8 100%);
   color: #0b1322;
   border-color: rgba(172, 194, 226, 0.85);
-  box-shadow: 0 0 24px rgba(172, 194, 226, 0.55), 0 4px 12px rgba(234, 88, 12, 0.4);
+  box-shadow: 0 0 24px rgba(172, 194, 226, 0.55), 0 4px 12px rgba(40, 70, 130, 0.4);
   transform: translateY(-1px);
 }
 .nav-cta i,
@@ -280,7 +276,7 @@ img {
   position: absolute;
   inset: -32px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(172, 194, 226, 0.45) 0%, rgba(234, 88, 12, 0.18) 50%, transparent 75%);
+  background: radial-gradient(circle, rgba(172, 194, 226, 0.45) 0%, rgba(120, 155, 215, 0.18) 50%, transparent 75%);
   filter: blur(28px);
   z-index: -1;
   pointer-events: none;
@@ -299,16 +295,12 @@ img {
 .hero-brand-icon {
   width: clamp(124px, 16vw, 148px);
   height: clamp(124px, 16vw, 148px);
-  object-fit: cover;
-  border-radius: clamp(26px, 3.5vw, 34px);
-  box-shadow: 0 0 45px var(--steel-glow), 0 16px 40px rgba(0, 0, 0, 0.75);
-  border: 1.5px solid rgba(172, 194, 226, 0.45);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.5));
   display: block;
 }
 .hero-brand-icon:hover {
   transform: scale(1.06) translateY(-3px);
-  box-shadow: 0 0 60px rgba(172, 194, 226, 0.8), 0 20px 50px rgba(0, 0, 0, 0.85);
 }
 
 /* Eyebrow Block Wrapper */
@@ -652,7 +644,8 @@ a.eyebrow:hover i {
 .coverflow-container {
   position: relative;
   width: 100%;
-  height: clamp(300px, 42vw, 550px);
+  --card: clamp(300px, 62vw, 960px);
+  height: clamp(300px, 38vw, 580px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -675,16 +668,15 @@ a.eyebrow:hover i {
 /* Cover Flow Cards */
 .coverflow-card {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(300px, 50vw, 840px);
-  aspect-ratio: 16 / 9;
+  inset: 0;
+  margin: auto;
+  width: var(--card);
+  height: calc(var(--card) * 9 / 16);
   border-radius: 18px;
   overflow: hidden;
   background: #0b111c;
   cursor: pointer;
   transform-origin: center center;
-  will-change: transform, opacity, filter, box-shadow;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
               opacity 0.5s ease,
               filter 0.5s ease,
@@ -698,26 +690,95 @@ a.eyebrow:hover i {
   object-fit: cover;
   display: block;
   pointer-events: none;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
 }
 
-.coverflow-card .card-gloss {
+.card-open {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.25) 100%);
-  pointer-events: none;
+  right: 12px;
+  bottom: 12px;
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(8, 14, 28, 0.78);
+  color: #fff;
+  cursor: zoom-in;
 }
+.coverflow-card.active .card-open { display: grid; }
+.card-open svg, .large-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card-open:hover, .large-button:hover { background: rgba(60, 84, 130, 0.9); }
+.card-open:focus-visible, .large-button:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
+
+/* Large view: the panel keeps the same margin on every side of the window */
+.large-view {
+  --gap: clamp(12px, 4vmin, 40px);
+  position: fixed;
+  inset: var(--gap);
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 2vmin, 20px);
+  border: 1px solid rgba(172, 194, 226, 0.22);
+  border-radius: 20px;
+  background: #0b1424;
+  color: #fff;
+}
+.large-view[open] {
+  display: grid;
+  grid-template: "title title close" auto "prev picture next" minmax(0, 1fr) / 44px minmax(0, 1fr) 44px;
+  gap: clamp(10px, 1.6vmin, 16px);
+  align-items: center;
+  animation: large-in 0.22s ease-out;
+}
+.large-view::backdrop { background: rgba(3, 7, 16, 0.84); }
+html:has(.large-view[open]) { overflow: hidden; }
+.large-title { grid-area: title; display: flex; gap: 12px; align-items: baseline; margin: 0; }
+.large-title strong { font-weight: 500; font-size: 18px; }
+.large-title span { color: rgba(255, 255, 255, 0.68); font-size: 14px; }
+.large-picture { grid-area: picture; height: 100%; display: grid; place-items: center; container-type: size; }
+.large-picture img { width: min(100cqw, 177.777cqh); aspect-ratio: 16 / 9; border-radius: 12px; display: block; }
+.large-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+.large-close { grid-area: close; }
+.large-prev { grid-area: prev; }
+.large-next { grid-area: next; }
+@keyframes large-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 640px) and (orientation: portrait) {
+  .large-view[open] { grid-template: "title title close" auto "picture picture picture" minmax(0, 1fr) "prev . next" auto / 44px minmax(0, 1fr) 44px; }
+  .large-picture { justify-items: start; overflow-x: auto; overscroll-behavior: contain; }
+  .large-picture img { width: min(230cqw, 177.777cqh); max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .large-view[open] { animation: none; } }
 
 /* Active Center Card (Zoomed & prominent, with ample top margin below pills) */
 .coverflow-card.active {
-  transform: translate(-50%, -50%) scale(1.08);
+  /* Never scaled, tilted or filtered: that would blur the words in the picture. */
+  transform: none;
   z-index: 15;
   opacity: 1;
-  filter: grayscale(0%) brightness(1.02) contrast(1.02);
-  border: 2px solid rgba(172, 194, 226, 0.85);
-  box-shadow: 0 0 60px rgba(172, 194, 226, 0.48), 0 25px 70px rgba(0, 0, 0, 0.95);
-  cursor: default;
+  box-shadow: 0 0 0 1px rgba(172, 194, 226, 0.5), 0 0 60px rgba(172, 194, 226, 0.28), 0 25px 70px rgba(0, 0, 0, 0.8);
+  cursor: zoom-in;
 }
 
 /* Desaturated Side Cards */
@@ -734,27 +795,27 @@ a.eyebrow:hover i {
 
 /* Immediate Left / Right (pos-1) */
 .coverflow-card.side.left.pos-1 {
-  transform: translate(calc(-50% - 66%), -50%) scale(0.78);
+  transform: translateX(-66%) scale(0.78);
   z-index: 5;
   opacity: 0.36;
 }
 
 .coverflow-card.side.right.pos-1 {
-  transform: translate(calc(-50% + 66%), -50%) scale(0.78);
+  transform: translateX(66%) scale(0.78);
   z-index: 5;
   opacity: 0.36;
 }
 
 /* Outer Left / Right (pos-2) */
 .coverflow-card.side.left.pos-2 {
-  transform: translate(calc(-50% - 114%), -50%) scale(0.64);
+  transform: translateX(-114%) scale(0.64);
   z-index: 2;
   opacity: 0.15;
   border-color: rgba(255, 255, 255, 0.05);
 }
 
 .coverflow-card.side.right.pos-2 {
-  transform: translate(calc(-50% + 114%), -50%) scale(0.64);
+  transform: translateX(114%) scale(0.64);
   z-index: 2;
   opacity: 0.15;
   border-color: rgba(255, 255, 255, 0.05);
@@ -762,7 +823,7 @@ a.eyebrow:hover i {
 
 /* Transition buffer cards (pos-3) & Hidden */
 .coverflow-card.side.left.pos-3 {
-  transform: translate(calc(-50% - 154%), -50%) scale(0.55);
+  transform: translateX(-154%) scale(0.55);
   z-index: 1;
   opacity: 0;
   pointer-events: none;
@@ -770,7 +831,7 @@ a.eyebrow:hover i {
 }
 
 .coverflow-card.side.right.pos-3 {
-  transform: translate(calc(-50% + 154%), -50%) scale(0.55);
+  transform: translateX(154%) scale(0.55);
   z-index: 1;
   opacity: 0;
   pointer-events: none;
@@ -778,7 +839,7 @@ a.eyebrow:hover i {
 }
 
 .coverflow-card.hidden {
-  transform: translate(-50%, -50%) scale(0.5);
+  transform: scale(0.5);
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
@@ -877,20 +938,15 @@ a.eyebrow:hover i {
     margin-bottom: 20px;
   }
   .coverflow-container {
-    height: clamp(260px, 48vw, 440px);
-  }
-  .coverflow-card {
-    width: clamp(300px, 74vw, 680px);
-  }
-  .coverflow-card.active {
-    transform: translate(-50%, -50%) scale(1.08);
+    --card: clamp(280px, 80vw, 720px);
+    height: clamp(200px, 48vw, 440px);
   }
   .coverflow-card.side.left.pos-1 {
-    transform: translate(calc(-50% - 72%), -50%) scale(0.78);
+    transform: translateX(-72%) scale(0.78);
     opacity: 0.3;
   }
   .coverflow-card.side.right.pos-1 {
-    transform: translate(calc(-50% + 72%), -50%) scale(0.78);
+    transform: translateX(72%) scale(0.78);
     opacity: 0.3;
   }
   .coverflow-card.side.left.pos-2,
@@ -931,23 +987,21 @@ a.eyebrow:hover i {
     display: none;
   }
   .coverflow-container {
-    height: clamp(220px, 56vw, 320px);
+    --card: 86vw;
+    height: 54vw;
   }
   .coverflow-card {
-    width: 86vw;
     border-radius: 14px;
   }
   .coverflow-card.active {
-    transform: translate(-50%, -50%) scale(1.04);
-    border-width: 1.5px;
     box-shadow: 0 0 36px rgba(172, 194, 226, 0.45), 0 16px 36px rgba(0, 0, 0, 0.88);
   }
   .coverflow-card.side.left.pos-1 {
-    transform: translate(calc(-50% - 82%), -50%) scale(0.76);
+    transform: translateX(-82%) scale(0.76);
     opacity: 0.18;
   }
   .coverflow-card.side.right.pos-1 {
-    transform: translate(calc(-50% + 82%), -50%) scale(0.76);
+    transform: translateX(82%) scale(0.76);
     opacity: 0.18;
   }
   .coverflow-nav-btn {
@@ -1217,9 +1271,6 @@ article.prose a {
 .cws-banner-icon {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  border: 1px solid rgba(172, 194, 226, 0.35);
-  box-shadow: 0 0 14px rgba(172, 194, 226, 0.25);
   flex-shrink: 0;
   object-fit: cover;
 }

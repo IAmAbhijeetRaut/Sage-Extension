@@ -6,12 +6,12 @@
 
 (function () {
   const SLIDES = [
-    { id: 1, file: "01_Brand_Cover_Page.webp", category: "OVERVIEW", title: "A calm new tab", desc: "This is what you see each time you open a new tab." },
-    { id: 2, file: "02_Dashboard_Tab.webp", category: "DASHBOARD", title: "Your day at a glance", desc: "Your notes, habits, favourite websites and the time. Put each one where you like it." },
-    { id: 3, file: "06_Moving_Wallpapers.webp", category: "WALLPAPER", title: "Wallpapers that move", desc: "The light in the background moves slowly. Pick one of the two that come with it, or add your own video." },
-    { id: 4, file: "03_Focus_Tab.webp", category: "FOCUS", title: "One task at a time", desc: "Set a timer and put on some rain. If you need a break, there is a breathing exercise too." },
-    { id: 5, file: "04_Minimal_Tab.webp", category: "MINIMAL", title: "Only what you need", desc: "Just a quote and a search bar." },
-    { id: 6, file: "05_News_Tab.webp", category: "NEWS", title: "News without the noise", desc: "Pick the websites you like to read. Their latest stories show up on one page, without ads." }
+    { id: 1, file: "dashboard", category: "OVERVIEW", title: "A calm new tab", desc: "This is what you see each time you open a new tab." },
+    { id: 2, file: "day", category: "DASHBOARD", title: "Your day at a glance", desc: "Your notes, habits, favourite websites and the time. Put each one where you like it." },
+    { id: 3, file: "wallpapers", category: "WALLPAPER", title: "Wallpapers that move", desc: "The light in the background moves slowly. Pick one of the two that come with it, or add your own video." },
+    { id: 4, file: "focus", category: "FOCUS", title: "One task at a time", desc: "Set a timer and put on some rain. If you need a break, there is a breathing exercise too." },
+    { id: 5, file: "minimal", category: "MINIMAL", title: "Only what you need", desc: "Just a quote and a search bar." },
+    { id: 6, file: "news", category: "NEWS", title: "News without the noise", desc: "Pick the websites you like to read. Their latest stories show up on one page, without ads." }
   ];
 
   let currentIndex = 0;
@@ -32,14 +32,12 @@
 
   if (!stage) return;
 
-  // Preload neighbor images
-  function preloadNeighbors(centerIdx) {
-    const total = SLIDES.length;
-    for (let i = -2; i <= 2; i++) {
-      const idx = (centerIdx + i + total) % total;
-      const img = new Image();
-      img.src = `assets/slides/${SLIDES[idx].file}`;
-    }
+  // Each screen loads the size that fits it, so the browser hardly has to shrink the picture.
+  function setPicture(img, slide, sizes) {
+    img.sizes = sizes;
+    img.srcset = [960, 1280, 1920, 2560].map((w) => `assets/slides/${slide.file}-${w}.webp ${w}w`).join(", ");
+    img.src = `assets/slides/${slide.file}-1280.webp`;
+    img.alt = `Satori Tab: ${slide.title}`;
   }
 
   // Update Dynamic Header Text
@@ -73,20 +71,22 @@
       card.dataset.index = idx;
 
       const img = document.createElement("img");
-      img.src = `assets/slides/${slide.file}`;
-      img.alt = slide.title;
-      img.loading = "eager";
+      setPicture(img, slide, "(max-width: 640px) 86vw, (max-width: 900px) 80vw, (min-width: 1549px) 960px, 62vw");
 
-      const gloss = document.createElement("div");
-      gloss.className = "card-gloss";
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "card-open";
+      open.setAttribute("aria-label", `See "${slide.title}" large`);
+      open.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
 
-      card.appendChild(img);
-      card.appendChild(gloss);
+      card.append(img, open);
 
       card.addEventListener("click", () => {
         if (idx !== currentIndex) {
           resetAutoPlay();
           goToSlide(idx);
+        } else {
+          openLarge();
         }
       });
 
@@ -138,7 +138,7 @@
     }
 
     updateText(SLIDES[currentIndex], currentIndex);
-    preloadNeighbors(currentIndex);
+    showLarge();
     highlightActivePill();
   }
 
@@ -158,6 +158,50 @@
 
   function prevSlide() {
     goToSlide(currentIndex - 1);
+  }
+
+  // The large view: a panel with the same margin on every side
+  const large = document.createElement("dialog");
+  large.className = "large-view";
+  large.setAttribute("aria-label", "Pictures of Satori Tab");
+  large.innerHTML = `
+    <p class="large-title"><strong></strong><span></span></p>
+    <button type="button" class="large-button large-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="large-button large-prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="large-picture"><img></div>
+    <button type="button" class="large-button large-next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  document.body.appendChild(large);
+  const largePicture = large.querySelector(".large-picture");
+
+  function showLarge() {
+    if (!large.open) return;
+    const slide = SLIDES[currentIndex];
+    setPicture(large.querySelector("img"), slide, "(max-width: 640px) and (orientation: portrait) 230vw, min(100vw, 170vh)");
+    largePicture.scrollLeft = 0;
+    large.querySelector("strong").textContent = slide.title;
+    large.querySelector("span").textContent = `${currentIndex + 1} of ${SLIDES.length}`;
+  }
+
+  function openLarge() {
+    stopAutoPlay();
+    // The scrollbar goes away; this keeps the page behind from jumping.
+    document.documentElement.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`;
+    large.showModal();
+    showLarge();
+  }
+
+  large.querySelector(".large-close").addEventListener("click", () => large.close());
+  large.querySelector(".large-prev").addEventListener("click", prevSlide);
+  large.querySelector(".large-next").addEventListener("click", nextSlide);
+  large.addEventListener("click", (e) => { if (e.target === large && !isInside(e)) large.close(); });
+  large.addEventListener("close", () => {
+    document.documentElement.style.paddingRight = "";
+    startAutoPlay();
+  });
+
+  function isInside(e) {
+    const box = large.getBoundingClientRect();
+    return e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
   }
 
   // Category filter buttons
@@ -197,6 +241,7 @@
   // Auto-play
   function startAutoPlay() {
     stopAutoPlay();
+    if (large.open) return;
     autoPlayTimer = setInterval(nextSlide, AUTO_PLAY_DELAY);
   }
 
@@ -222,7 +267,7 @@
   // Keyboard navigation
   window.addEventListener("keydown", (e) => {
     const rect = stage.getBoundingClientRect();
-    const inView = rect.top < window.innerHeight && rect.bottom > 0;
+    const inView = large.open || (rect.top < window.innerHeight && rect.bottom > 0);
     if (inView) {
       if (e.key === "ArrowLeft") {
         resetAutoPlay();
@@ -238,11 +283,14 @@
   let touchStartX = 0;
   let touchEndX = 0;
 
-  stage.addEventListener("touchstart", (e) => {
+  [stage, large].forEach((area) => {
+  area.addEventListener("touchstart", (e) => {
     touchStartX = e.changedTouches[0].screenX;
   }, { passive: true });
 
-  stage.addEventListener("touchend", (e) => {
+  area.addEventListener("touchend", (e) => {
+    // On a phone the large picture is wider than the screen: there a swipe moves the picture.
+    if (area === large && largePicture.scrollWidth > largePicture.clientWidth + 1) return;
     touchEndX = e.changedTouches[0].screenX;
     const diff = touchStartX - touchEndX;
     if (Math.abs(diff) > 35) {
@@ -254,6 +302,7 @@
       }
     }
   }, { passive: true });
+  });
 
   // Initialize
   initCards();

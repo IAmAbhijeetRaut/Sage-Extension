@@ -8,9 +8,9 @@
   <link rel="icon" href="assets/satori-tab-badge.png?v=4.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,400..500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/remixicon.css" />
-  <link rel="stylesheet" href="assets/style.css?v=6.0" />
+  <link rel="stylesheet" href="assets/style.css?v=7.1" />
 </head>
 <body>
 
@@ -36,7 +36,7 @@
     <div class="article-head">
       <p class="kicker">Legal · Privacy</p>
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: September 12, 2026 · Applies to the <a href="https://chromewebstore.google.com/detail/nnblfnhidlofhfkgldgpeemblahjbpkc?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Satori Tab Chrome extension <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
+      <p class="meta">Last updated: December 26, 2026 · Applies to the <a href="https://chromewebstore.google.com/detail/nnblfnhidlofhfkgldgpeemblahjbpkc?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer">Satori Tab Chrome extension <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
     </div>
 
     <div class="article-layout">
@@ -58,7 +58,7 @@
       </nav>
 
       <article class="prose">
-        <!-- Official Chrome Web Store Verified Release Card -->
+        <!-- Official Chrome Web Store Chrome Web Store Card -->
         <div class="cws-banner">
           <div class="cws-banner-left">
             <img src="assets/satori-tab-badge.png?v=4.0" alt="Satori Tab Icon" class="cws-banner-icon" />
@@ -67,7 +67,7 @@
                 <span class="cws-ext-name">Satori Tab</span>
                 <span class="cws-badge-pill">
                   <span class="cws-badge-dot"></span>
-                  Verified Release
+                  Chrome Web Store
                 </span>
               </div>
               <p class="cws-banner-sub">Chrome Web Store ID: <code>nnblfnhidlofhfkgldgpeemblahjbpkc</code></p>
@@ -82,7 +82,7 @@
 
         <h2 id="summary">Summary</h2>
         <div class="callout">
-          <strong>Satori Tab does not operate a server.</strong> There is nowhere for your data to go except your own device and, if you turn on Chrome sync, your own Google Account. We — the developer — never receive, see, or store any of it.
+          <strong>Satori Tab does not operate a server.</strong> What you save stays on your own device. Some features load data from other services, and those are listed under Third-party requests. We — the developer — never receive, see, or store any of it.
         </div>
         <p>
           Satori Tab is a new-tab dashboard extension for Google Chrome. It shows customizable
@@ -96,8 +96,8 @@
         <p>Everything Satori Tab saves is written using Chrome's own extension storage APIs, on your device:</p>
         <ul>
           <li><strong>Local storage (<code>chrome.storage.local</code>):</strong> your widget layout, notes, to-do items, habit tracker entries, bookmarked speed-dial shortcuts, news feed subscriptions, and app preferences.</li>
-          <li><strong>Synced storage (<code>chrome.storage.sync</code>):</strong> the same categories of settings, mirrored across your signed-in Chrome browsers through Google's own sync infrastructure — not through any server we operate. This only happens if Chrome sync is enabled on your device; it's a setting you control in Chrome itself, not inside Satori Tab.</li>
-          <li><strong>Local cache (IndexedDB):</strong> recently fetched news articles, cached on-device so the News Feed widget loads quickly and works offline for a while. This is disposable cache, not account data.</li>
+          <li><strong>Secrets you add yourself:</strong> if a custom widget needs a token for a service, you can save it in Satori Tab. It is stored encrypted on your device, sent only over HTTPS and only to the websites you chose for it, and never included in a backup.</li>
+          <li><strong>Local database (IndexedDB):</strong> recently fetched news articles, so that News opens quickly, and the video you choose as wallpaper.</li>
         </ul>
         <p>None of the above is transmitted to any server operated by Satori Tab's developer, because no such server exists.</p>
         <p>Satori Tab's use of any information obtained through Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">Chrome Web Store User Data Policy</a>, including its Limited Use requirements.</p>
@@ -106,8 +106,8 @@
         <ul>
           <li>We never sell, rent, or trade your data — there is no data of yours in our possession to sell.</li>
           <li>Satori Tab contains no analytics SDK, no crash-reporting service, no advertising network, and no third-party tracking script of any kind.</li>
-          <li>Satori Tab never reads the content of pages you browse outside its own new-tab dashboard.</li>
-          <li>Satori Tab never asks for, stores, or transmits passwords, payment details, or government ID information.</li>
+          <li>Satori Tab never collects or sends the content of the pages you visit. A small script runs on websites only so that you can place your own widgets there and use shortcuts.</li>
+          <li>Satori Tab never asks for passwords, payment details, or government ID information.</li>
         </ul>
 
         <h2 id="permissions">Permissions, in detail</h2>
@@ -121,13 +121,10 @@
           <li><strong>favicon:</strong> used to fetch site icons shown next to bookmarks, tabs, and news sources — a purely visual lookup, not page content.</li>
           <li><strong>scripting:</strong> used for two things. First, alongside the favicon lookup above. Second — only if you explicitly turn on the optional "Show alarm on any site" setting — Satori Tab injects a small, self-contained alarm popup (snooze/dismiss controls and a sound) into your current tab so an alarm you set can still reach you if you're not on the Satori Tab new-tab page when it fires. This injected popup reads and changes nothing on the page it appears over; it draws its own isolated UI on top and is removed the moment the alarm is dismissed or snoozed.</li>
           <li>
-            <strong>identity / identity.email:</strong> reads the name and email already associated with your signed-in Chrome profile, non-interactively, so the dashboard can greet you by name and so your synced settings are correctly scoped to your account. This information is read locally and is never transmitted anywhere by Satori Tab, including to us.
+            <strong>Host permissions (fixed list of news, weather, and search domains):</strong> Satori Tab's News Feed widget fetches articles directly from each publisher's own server, entirely from your browser — never proxied through infrastructure we control. The Weather widget queries Open-Meteo and OpenStreetMap's geocoding service directly. The search bar queries Google's or DuckDuckGo's public suggestion endpoints directly. In every case, your browser talks straight to that third party; we're not in the middle and don't see the traffic.
           </li>
           <li>
-            <strong>Host permissions (fixed list of news, weather, and search domains):</strong> Satori Tab's News Feed widget fetches articles directly from each publisher's own server over HTTPS, entirely from your browser — never proxied through infrastructure we control. The Weather widget queries Open-Meteo and OpenStreetMap's geocoding service directly. The search bar queries Google's or DuckDuckGo's public suggestion endpoints directly. In every case, your browser talks straight to that third party; we're not in the middle and don't see the traffic.
-          </li>
-          <li>
-            <strong>Optional host permission (any site):</strong> Chrome only grants this after you explicitly opt in, for one of two features — adding a custom RSS/Atom feed URL not already in Satori Tab's built-in list, or turning on "Show alarm on any site." Declining the prompt simply means that one feature stays off; everything else in Satori Tab works normally either way.
+            <strong>Optional host permission (any site):</strong> Chrome only grants this after you explicitly opt in, for one of these features: adding a custom RSS/Atom feed URL not already in Satori Tab's built-in list, allowing a custom widget to load data from a website you name, or turning on "Show alarm on any site." Declining the prompt simply means that one feature stays off; everything else in Satori Tab works normally either way.
           </li>
         </ul>
 
@@ -135,9 +132,10 @@
         <p>Because Satori Tab has no backend, every outbound request it makes happens directly from your browser to the relevant third party, using only the minimum information that request requires (for example, a city name to fetch a weather forecast, or a search query to fetch autocomplete suggestions). These include:</p>
         <ul>
           <li>News and media publishers you subscribe to, to fetch their public RSS/Atom feeds.</li>
-          <li>Open-Meteo and OpenStreetMap Nominatim, for weather data and place lookups.</li>
-          <li>Google and DuckDuckGo, for search-suggestion autocomplete.</li>
-          <li>Google's own account-sync infrastructure, if you have Chrome sync enabled.</li>
+          <li>Open-Meteo and OpenStreetMap Nominatim, for weather and place lookups. If you share your location, it is rounded to about one kilometre first.</li>
+          <li>Google or DuckDuckGo, for search suggestions. They receive what you type in the search bar while you type.</li>
+          <li>Google's icon service, for the icons of websites in Speed Dial, search and News. It receives the website's name. Google Fonts, for the typeface.</li>
+          <li>GitHub, if you use the GitHub widget, and the websites you allow for a custom widget. These requests never include your cookies.</li>
         </ul>
         <p>Each of these services has its own privacy practices, which we don't control. We chose services here that don't require you to create an account or share a persistent identifier with them.</p>
 
@@ -160,7 +158,7 @@
 
         <h2 id="retention">Retention and deletion</h2>
         <p>
-          Because your data lives in Chrome's own storage, you control its retention directly: uninstalling Satori Tab removes its local data from your device. Data mirrored through Chrome sync follows Chrome's own sync retention, which you can clear from Chrome's sync settings independent of Satori Tab. The News Feed cache can be cleared at any time from within Satori Tab's own settings.
+          Because your data lives in Chrome's own storage, you control its retention directly: uninstalling Satori Tab removes its local data from your device. The News Feed cache can be cleared at any time from within Satori Tab's own settings.
         </p>
 
         <h2 id="children">Children's privacy</h2>

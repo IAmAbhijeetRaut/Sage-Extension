@@ -6,41 +6,12 @@
 
 (function () {
   const SLIDES = [
-    {
-      id: 1,
-      file: "01_Brand_Cover_Page.jpg",
-      category: "WORKSPACE DASHBOARD",
-      title: "Satori Tab — Apple Fluid Glass Architecture",
-      desc: "A quiet, customizable new tab dashboard crafted in an Apple Fluid Glass interface with modular drag-and-drop widgets."
-    },
-    {
-      id: 2,
-      file: "02_Dashboard_Tab.jpg",
-      category: "WORKSPACE DASHBOARD",
-      title: "Modular Productivity Dashboard",
-      desc: "Customizable widgets, real-time clock, quick bookmarks, alarms, and search bar with fluid glass aesthetics."
-    },
-    {
-      id: 3,
-      file: "03_Focus_Tab.jpg",
-      category: "FOCUS & ZEN",
-      title: "Dedicated Focus Sanctuary",
-      desc: "Pomodoro timer, guided breathing cycles, and ambient local soundscapes to maintain deep flow."
-    },
-    {
-      id: 4,
-      file: "04_Minimal_Tab.jpg",
-      category: "MINIMAL ZEN",
-      title: "Minimal Zen Atmosphere",
-      desc: "Distraction-free floating clock and curated inspirational quotes set against calming ambient gradients."
-    },
-    {
-      id: 5,
-      file: "05_News_Tab.jpg",
-      category: "RSS NEWS READER",
-      title: "Ad-Free Smart RSS Reader",
-      desc: "Clean headline feeds, topic channels, and multi-story AI research prompt synthesis with zero tracking."
-    }
+    { id: 1, file: "01_Brand_Cover_Page.webp", category: "OVERVIEW", title: "A calm new tab", desc: "This is what you see each time you open a new tab." },
+    { id: 2, file: "02_Dashboard_Tab.webp", category: "DASHBOARD", title: "Your day at a glance", desc: "Your notes, habits, favourite websites and the time. Put each one where you like it." },
+    { id: 3, file: "06_Moving_Wallpapers.webp", category: "WALLPAPER", title: "Wallpapers that move", desc: "The light in the background moves slowly. Pick one of the two that come with it, or add your own video." },
+    { id: 4, file: "03_Focus_Tab.webp", category: "FOCUS", title: "One task at a time", desc: "Set a timer and put on some rain. If you need a break, there is a breathing exercise too." },
+    { id: 5, file: "04_Minimal_Tab.webp", category: "MINIMAL", title: "Only what you need", desc: "Just a quote and a search bar." },
+    { id: 6, file: "05_News_Tab.webp", category: "NEWS", title: "News without the noise", desc: "Pick the websites you like to read. Their latest stories show up on one page, without ads." }
   ];
 
   let currentIndex = 0;
